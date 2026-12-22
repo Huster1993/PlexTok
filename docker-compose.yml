@@ -1,0 +1,15 @@
+services:
+  plextok:
+    build: .
+    container_name: plextok
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    environment:
+      # 可选：预配置 Plex 服务器，所有浏览器打开即可自动登录，无需重复输入
+      # - PLEX_URL=http://192.168.1.10:32400
+      # - PLEX_TOKEN=你的X-Plex-Token
+      # - PLEX_NAME=家里 NAS Plex
+      # 可选：开启内置 Nginx 反向代理 (/plex-proxy)，解决 HTTPS/跨域/混合内容问题
+      # - PLEX_PROXY=true
+      - TZ=Asia/Shanghai

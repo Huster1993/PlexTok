@@ -1,0 +1,18 @@
+{
+  "name": "PlexTok",
+  "short_name": "PlexTok",
+  "description": "专为 Plex 打造的竖屏流、文件夹播放与智能推荐客户端",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

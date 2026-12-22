@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #09090b;
+    color: #ffffff;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes heartPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.2) rotate(var(--rot, 0deg));
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -85%) scale(1) rotate(var(--rot, 0deg));
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -140%) scale(1.35) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

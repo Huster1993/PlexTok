@@ -1,0 +1,18 @@
+services:
+  plextok:
+    build:
+      context: .
+      dockerfile: Dockerfile.nas
+    image: plextok:latest
+    container_name: plextok
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    environment:
+      # 建议填写你的 NAS Plex 内网地址与 Token，所有设备打开网页即可自动登录
+      - PLEX_URL=http://192.168.1.10:32400
+      - PLEX_TOKEN=请替换为你的X-Plex-Token
+      - PLEX_NAME=NAS Plex
+      # 开启内置反向代理，外网/HTTPS 访问时也能直接串流视频且无跨域问题
+      - PLEX_PROXY=true
+      - TZ=Asia/Shanghai
